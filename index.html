@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Menyambut Ramadhan — Liverse Bug System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --primary:#D4AF37;--secondary:#1B7A5A;--accent:#F5E6C8;
+  --success:#2ECC71;--warning:#E8B84B;--danger:#EF4444;
+  --dark-bg:#0A1F1A;--darker-bg:#05140F;
+  --surface:#0F2B22;--card:#0C241C;
+  --glow1:#F0D77A;--glow2:#8FB9A0;--glow3:#B8A76A;--moon:#FFF4C2;
+  --wa:#25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:'Rajdhani',sans-serif;
+  background:var(--darker-bg);color:#fff;overflow-x:hidden;}
+
+/* BACKGROUND */
+.bg-layer{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;}
+.bg-gradient{position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--darker-bg) 0%,var(--dark-bg) 30%,
+  #0A2A20 60%,var(--darker-bg) 100%);}
+.islamic-pattern{position:absolute;inset:0;opacity:0.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><g fill='none' stroke='%23D4AF37' stroke-width='0.6'><path d='M48 8 L56 32 L80 32 L60 46 L68 70 L48 56 L28 70 L36 46 L16 32 L40 32 Z'/><path d='M48 40 L56 48 L48 56 L40 48 Z'/></g></svg>");
+  background-size:96px 96px;}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);animation:orbFloat 30s ease-in-out infinite;}
+.orb-1{width:440px;height:440px;top:-10%;left:-10%;
+  background:radial-gradient(circle,rgba(212,175,55,0.15),transparent 70%);}
+.orb-2{width:400px;height:400px;top:20%;right:-15%;
+  background:radial-gradient(circle,rgba(27,122,90,0.12),transparent 70%);animation-delay:-10s;}
+.orb-3{width:500px;height:500px;bottom:-20%;left:30%;
+  background:radial-gradient(circle,rgba(245,230,200,0.08),transparent 70%);animation-delay:-20s;}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-30px) scale(1.1);}}
+.moon{position:absolute;top:40px;right:30px;width:80px;height:80px;
+  filter:drop-shadow(0 0 20px rgba(255,244,194,0.4));
+  animation:moonGlow 4s ease-in-out infinite;}
+@keyframes moonGlow{0%,100%{opacity:0.25;transform:scale(1);}50%{opacity:0.55;transform:scale(1.05);}}
+.stars{position:absolute;inset:0;}
+.star{position:absolute;background:var(--moon);border-radius:50%;
+  box-shadow:0 0 6px rgba(255,244,194,0.7);animation:twinkle 5s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.8);}50%{opacity:0.9;transform:scale(1.2);}}
+.vignette{position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 0%,
+  rgba(5,20,15,0.6) 60%,rgba(5,20,15,0.95) 100%);}
+
+/* LOGIN */
+.login-container{position:relative;z-index:2;min-height:100vh;display:flex;
+  animation:fadeIn 1.4s cubic-bezier(0.16,1,0.3,1) both;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.brand-side{flex:5;display:flex;flex-direction:column;justify-content:center;
+  padding:32px 40px;animation:slideFromLeft 1.1s cubic-bezier(0.16,1,0.3,1) both;}
+@keyframes slideFromLeft{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:translateX(0);}}
+.form-side{flex:4;display:flex;align-items:center;justify-content:center;
+  padding:24px;animation:slideFromRight 1.1s cubic-bezier(0.16,1,0.3,1) both;animation-delay:0.15s;}
+@keyframes slideFromRight{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.mobile-layout{display:none;width:100%;padding:20px 24px 40px;flex-direction:column;}
+@media (max-width:900px){
+  .brand-side,.form-side{display:none;}
+  .mobile-layout{display:flex;}
+}
+.brand-badge{display:inline-flex;align-items:center;gap:12px;
+  padding:8px 14px;background:rgba(212,175,55,0.08);
+  border:1px solid rgba(212,175,55,0.3);border-radius:10px;width:fit-content;}
+.brand-badge i{color:var(--primary);font-size:14px;}
+.brand-badge span{color:var(--primary);font-size:11px;letter-spacing:4px;
+  font-weight:700;text-transform:uppercase;}
+.brand-title{font-size:clamp(44px,8vw,72px);font-weight:700;letter-spacing:4px;
+  margin-top:20px;line-height:1;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(212,175,55,0.5));}
+.brand-sub{display:flex;align-items:center;gap:12px;margin-top:8px;}
+.brand-sub .line{width:36px;height:1.5px;background:rgba(212,175,55,0.5);}
+.brand-sub span{font-size:11px;letter-spacing:2.5px;font-weight:600;
+  color:rgba(212,175,55,0.75);text-transform:uppercase;}
+.brand-desc{margin-top:28px;font-size:12px;line-height:1.8;
+  color:rgba(245,230,200,0.55);max-width:460px;font-weight:500;}
+.status-row{display:flex;gap:18px;margin-top:32px;flex-wrap:wrap;}
+.status-dot{display:inline-flex;align-items:center;gap:6px;}
+.status-dot .dot{width:6px;height:6px;border-radius:50%;box-shadow:0 0 7px currentColor;}
+.status-dot span{font-size:9px;letter-spacing:1.5px;font-weight:600;
+  color:rgba(245,230,200,0.5);text-transform:uppercase;}
+.form-card{width:100%;max-width:420px;background:rgba(15,43,34,0.55);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.2px solid rgba(212,175,55,0.22);border-radius:28px;
+  padding:28px;box-shadow:0 24px 50px -10px rgba(0,0,0,0.6),0 0 40px rgba(212,175,55,0.08);}
+.form-header{display:flex;align-items:center;gap:16px;}
+.icon-pulse{width:52px;height:52px;border-radius:50%;background:var(--card);
+  border:1.5px solid rgba(212,175,55,0.4);display:grid;place-items:center;
+  box-shadow:0 0 24px rgba(212,175,55,0.35);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(0.92);}50%{transform:scale(1.08);}}
+.icon-pulse i{color:var(--primary);font-size:22px;
+  filter:drop-shadow(0 0 10px rgba(212,175,55,0.8));}
+.form-header h2{font-size:18px;font-weight:700;letter-spacing:3px;
+  color:var(--accent);text-transform:uppercase;}
+.form-header p{font-size:10px;color:rgba(212,175,55,0.6);font-weight:500;margin-top:2px;}
+.divider-star{display:flex;align-items:center;gap:10px;margin:24px 0;}
+.divider-star .line{flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,0.3),transparent);}
+.divider-star i{color:rgba(212,175,55,0.6);font-size:10px;}
+.field-label{font-size:9px;letter-spacing:3px;font-weight:700;
+  color:rgba(212,175,55,0.75);text-transform:uppercase;margin-bottom:8px;display:block;}
+.input-wrap{position:relative;background:var(--card);
+  border:1px solid rgba(212,175,55,0.18);border-radius:14px;
+  box-shadow:0 0 12px rgba(212,175,55,0.04);
+  transition:border-color 0.25s,box-shadow 0.25s;}
+.input-wrap:focus-within{border-color:rgba(212,175,55,0.5);
+  box-shadow:0 0 16px rgba(212,175,55,0.15);}
+.input-wrap i.lead{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:rgba(212,175,55,0.6);font-size:14px;}
+.input-wrap input{width:100%;height:50px;background:transparent;border:none;outline:none;
+  color:rgba(255,255,255,0.95);font-family:'Rajdhani',sans-serif;
+  font-size:13px;font-weight:600;padding:0 14px 0 42px;letter-spacing:0.5px;}
+.input-wrap input::placeholder{color:rgba(255,255,255,0.3);font-weight:500;
+  font-size:12px;letter-spacing:1.5px;}
+.toggle-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:rgba(212,175,55,0.5);cursor:pointer;
+  padding:6px;font-size:13px;}
+.toggle-eye:hover{color:var(--primary);}
+.field-group{margin-bottom:18px;}
+.btn-login{position:relative;width:100%;height:54px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  color:var(--darker-bg);font-family:'Rajdhani',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:4px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-top:10px;transition:transform 0.2s,box-shadow 0.3s;
+  box-shadow:0 8px 30px rgba(212,175,55,0.4);
+  animation:btnBreath 4s ease-in-out infinite;}
+@keyframes btnBreath{
+  0%,100%{box-shadow:0 8px 30px rgba(212,175,55,0.3);}
+  50%{box-shadow:0 8px 40px rgba(212,175,55,0.6);}}
+.btn-login:hover{transform:translateY(-2px);}
+.btn-login:active{transform:translateY(0);}
+.btn-arrow{width:26px;height:26px;background:rgba(5,20,15,0.15);
+  border-radius:7px;display:grid;place-items:center;font-size:12px;}
+.help-row{display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:20px;cursor:pointer;color:rgba(212,175,55,0.6);
+  font-size:11px;font-weight:500;text-decoration:none;transition:color 0.2s;}
+.help-row:hover{color:var(--primary);}
+.help-row .help-icon{background:rgba(212,175,55,0.1);border-radius:8px;
+  padding:7px;font-size:12px;display:grid;place-items:center;}
+.card-footer{text-align:center;margin-top:14px;font-size:8px;
+  letter-spacing:2.5px;color:rgba(212,175,55,0.3);font-weight:600;text-transform:uppercase;}
+.mobile-top{display:flex;justify-content:space-between;align-items:center;padding-top:16px;}
+.version-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.25);
+  border-radius:8px;font-size:9px;font-weight:700;letter-spacing:2px;
+  color:rgba(212,175,55,0.9);text-transform:uppercase;}
+.version-tag i{font-size:9px;}
+.mobile-title-wrap{position:relative;margin-top:44px;}
+.title-ghost{position:absolute;top:-30px;left:-10px;font-size:120px;font-weight:900;
+  color:rgba(212,175,55,0.04);line-height:1;pointer-events:none;}
+.mobile-title{font-size:clamp(38px,11vw,52px);font-weight:700;letter-spacing:2px;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(212,175,55,0.5));position:relative;}
+.arabic-hint{font-size:22px;color:rgba(255,244,194,0.35);margin-top:24px;line-height:1.2;}
+.chips-row{display:flex;gap:10px;margin-top:28px;overflow-x:auto;
+  padding-bottom:4px;scrollbar-width:none;}
+.chips-row::-webkit-scrollbar{display:none;}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;
+  background:var(--card);border:1px solid rgba(212,175,55,0.2);border-radius:12px;
+  white-space:nowrap;font-size:9px;font-weight:700;letter-spacing:2px;
+  color:rgba(212,175,55,0.9);text-transform:uppercase;}
+.chip i{font-size:11px;color:var(--primary);}
+.mobile-footer{text-align:center;margin-top:32px;}
+.mobile-footer .status-row{justify-content:center;margin-top:0;}
+.mobile-footer .copyright{margin-top:14px;font-size:8px;letter-spacing:2.5px;
+  color:rgba(212,175,55,0.25);font-weight:600;text-transform:uppercase;}
+
+/* APP SHELL */
+.app-shell{max-width:520px;margin:0 auto;height:100vh;
+  display:flex;flex-direction:column;position:relative;overflow:hidden;z-index:2;}
+.page-scroll{flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:22px 22px 110px;scrollbar-width:none;}
+.page-scroll::-webkit-scrollbar{display:none;}
+.page{display:none;animation:pageIn 0.5s cubic-bezier(0.16,1,0.3,1);}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.glass-card{background:rgba(15,43,34,0.55);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.2px solid rgba(212,175,55,0.22);border-radius:24px;
+  padding:24px;margin-bottom:20px;
+  box-shadow:0 24px 50px -10px rgba(0,0,0,0.5),0 0 30px rgba(212,175,55,0.06);}
+.top-bar{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
+.logo-box{width:52px;height:52px;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(212,175,55,0.5);flex-shrink:0;
+  animation:logoPulse 3s ease-in-out infinite;}
+@keyframes logoPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(212,175,55,0.5);}
+  50%{box-shadow:0 4px 30px rgba(212,175,55,0.8);}}
+.logo-box i{color:var(--darker-bg);font-size:24px;}
+.brand-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;}
+.brand-title-app{font-size:22px;font-weight:800;letter-spacing:2.5px;line-height:1;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(212,175,55,0.4));}
+.brand-sub-app{color:rgba(212,175,55,0.7);font-size:11px;font-weight:700;
+  letter-spacing:3.5px;line-height:1;}
+.status-pill{padding:7px 14px;background:rgba(212,175,55,0.08);
+  border:1px solid rgba(212,175,55,0.3);border-radius:20px;
+  display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.status-dot-pill{width:7px;height:7px;background:var(--success);border-radius:50%;
+  box-shadow:0 0 8px var(--success);animation:dotPulse 1.5s ease-in-out infinite;}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.3);}}
+.status-text-pill{color:rgba(212,175,55,0.95);font-size:10px;font-weight:800;letter-spacing:1.5px;}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.section-icon{width:44px;height:44px;background:rgba(212,175,55,0.10);
+  border:1px solid rgba(212,175,55,0.25);border-radius:13px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-icon i{color:var(--primary);font-size:19px;}
+.section-dot{width:8px;height:8px;border-radius:50%;background:var(--warning);
+  box-shadow:0 0 8px var(--warning);flex-shrink:0;}
+.section-title{color:rgba(245,230,200,0.95);font-size:15px;font-weight:800;
+  letter-spacing:2.2px;flex:1;}
+.section-trailing{flex-shrink:0;}
+
+/* PROFILE */
+.profile-row{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.avatar{width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(212,175,55,0.3),rgba(27,122,90,0.2));
+  border:2px solid rgba(212,175,55,0.5);
+  box-shadow:0 0 22px rgba(212,175,55,0.35);padding:2px;flex-shrink:0;}
+.avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--card);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.avatar-inner i{color:var(--primary);font-size:30px;}
+.profile-info{flex:1;min-width:0;}
+.profile-name{color:#fff;font-size:22px;font-weight:800;letter-spacing:0.4px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.role-badge{display:inline-block;padding:4px 10px;margin-top:6px;
+  background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);
+  border-radius:8px;color:var(--primary);font-size:10px;font-weight:800;
+  letter-spacing:1.4px;text-transform:uppercase;}
+.stats-box{padding:14px 16px;background:rgba(5,20,15,0.55);
+  border:1px solid rgba(212,175,55,0.15);border-radius:16px;
+  display:flex;align-items:center;}
+.stat-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.stat-item i{font-size:19px;}
+.stat-item:nth-child(1) i{color:var(--primary);}
+.stat-item:nth-child(3) i{color:var(--success);}
+.stat-item:nth-child(5) i{color:var(--warning);}
+.stat-val{color:#fff;font-size:13px;font-weight:800;letter-spacing:0.3px;}
+.stat-label{color:rgba(245,230,200,0.45);font-size:9px;font-weight:700;letter-spacing:1.0px;}
+.stat-div{width:1px;height:34px;background:rgba(212,175,55,0.15);}
+
+/* INPUT */
+.input-wrap-app{height:64px;background:var(--card);
+  border:1px solid rgba(212,175,55,0.2);border-radius:16px;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+  transition:border-color 0.25s,box-shadow 0.25s;}
+.input-wrap-app:focus-within{border-color:rgba(212,175,55,0.6);
+  box-shadow:0 0 20px rgba(212,175,55,0.18);}
+.input-wrap-app i{color:rgba(212,175,55,0.7);font-size:18px;}
+.input-wrap-app input{flex:1;background:none;border:none;outline:none;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;letter-spacing:1.0px;}
+.input-wrap-app input::placeholder{color:rgba(255,255,255,0.28);font-weight:600;letter-spacing:0.8px;}
+
+.wa-icon{display:inline-flex;align-items:center;justify-content:center;}
+.wa-icon svg{width:1em;height:1em;fill:currentColor;}
+
+/* BUG card */
+.bug-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;
+  scrollbar-width:none;scroll-snap-type:x mandatory;}
+.bug-scroll::-webkit-scrollbar{display:none;}
+.bug-card{min-width:180px;width:180px;height:172px;
+  background:linear-gradient(135deg,rgba(12,36,28,0.85),rgba(5,20,15,0.65));
+  border:1px solid rgba(212,175,55,0.15);border-radius:20px;
+  padding:16px;cursor:pointer;flex-shrink:0;
+  display:flex;flex-direction:column;
+  transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+  scroll-snap-align:start;position:relative;}
+.bug-card:hover{transform:translateY(-3px);}
+.bug-card.active{background:linear-gradient(135deg,rgba(37,211,102,0.20),rgba(27,122,90,0.18));
+  border:1.8px solid rgba(37,211,102,0.95);
+  box-shadow:0 10px 26px rgba(37,211,102,0.35);}
+.bug-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:auto;}
+.bug-icon{width:48px;height:48px;background:rgba(37,211,102,0.1);
+  border:1px solid rgba(37,211,102,0.25);border-radius:13px;
+  display:flex;align-items:center;justify-content:center;transition:all 0.25s;color:var(--wa);}
+.bug-card.active .bug-icon{background:rgba(37,211,102,0.28);border-color:rgba(37,211,102,0.65);}
+.bug-icon .wa-icon{font-size:22px;}
+.bug-check{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;transition:all 0.25s;}
+.bug-card.active .bug-check{width:26px;height:26px;background:var(--wa);
+  box-shadow:0 0 16px rgba(37,211,102,0.8);}
+.bug-check i{display:none;color:#000;font-size:13px;}
+.bug-card.active .bug-check i{display:block;}
+.bug-name{color:rgba(245,230,200,0.8);font-size:16px;font-weight:800;
+  letter-spacing:0.7px;margin-bottom:10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bug-card.active .bug-name{color:#fff;}
+.bug-id{display:inline-block;padding:5px 10px;background:rgba(0,0,0,0.35);
+  border:1px solid rgba(212,175,55,0.18);border-radius:7px;
+  color:rgba(245,230,200,0.45);font-size:10px;font-weight:800;letter-spacing:0.8px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;}
+.bug-card.active .bug-id{border-color:rgba(37,211,102,0.55);color:var(--wa);}
+.bug-dots{display:flex;justify-content:center;gap:5px;margin-top:8px;}
+.bug-dot{width:9px;height:9px;border-radius:999px;background:rgba(212,175,55,0.22);
+  cursor:pointer;transition:all 0.24s cubic-bezier(0.16,1,0.3,1);}
+.bug-dot.active{width:36px;background:var(--wa);box-shadow:0 0 14px rgba(37,211,102,0.8);}
+
+/* SENDER */
+.sender-row{display:flex;gap:14px;margin-bottom:16px;}
+.sender-opt{flex:1;height:104px;border-radius:18px;background:var(--card);
+  border:1px solid rgba(212,175,55,0.2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+.sender-opt:hover{border-color:rgba(212,175,55,0.45);}
+.sender-opt.active{background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  border:1.8px solid var(--primary);box-shadow:0 8px 24px rgba(212,175,55,0.5);}
+.sender-opt i{font-size:27px;color:rgba(212,175,55,0.5);transition:all 0.2s;}
+.sender-opt.active i{color:var(--darker-bg);font-size:29px;}
+.sender-title{font-size:15px;font-weight:800;color:rgba(245,230,200,0.75);
+  letter-spacing:0.5px;transition:color 0.2s;}
+.sender-opt.active .sender-title{color:var(--darker-bg);}
+.sender-sub{font-size:10px;font-weight:700;color:rgba(245,230,200,0.35);
+  letter-spacing:0.3px;transition:color 0.2s;}
+.sender-opt.active .sender-sub{color:rgba(5,20,15,0.7);}
+.info-box{padding:14px;background:rgba(232,184,75,0.06);
+  border:1px solid rgba(232,184,75,0.2);border-radius:14px;
+  display:flex;align-items:flex-start;gap:12px;}
+.info-box i{color:rgba(232,184,75,0.9);font-size:16px;margin-top:2px;flex-shrink:0;}
+.info-box span{color:rgba(245,230,200,0.6);font-size:11px;font-weight:600;
+  line-height:1.5;letter-spacing:0.2px;}
+.refresh-btn{padding:8px 12px;background:rgba(239,68,68,0.12);
+  border:1px solid rgba(239,68,68,0.35);border-radius:11px;
+  color:var(--danger);font-size:10px;font-weight:800;letter-spacing:0.8px;
+  display:flex;align-items:center;gap:5px;cursor:pointer;
+  transition:all 0.2s;font-family:'Rajdhani',sans-serif;}
+.refresh-btn:hover{background:rgba(239,68,68,0.22);}
+.refresh-btn:active{transform:scale(0.95);}
+
+/* ATTACK btn */
+.attack-btn{width:100%;height:76px;
+  background:linear-gradient(135deg,var(--wa),#128C7E);
+  border:none;border-radius:20px;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:800;letter-spacing:2.5px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 12px 32px rgba(37,211,102,0.45);
+  transition:all 0.2s;animation:btnPulseWA 3s ease-in-out infinite;}
+.attack-btn::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,0.4),transparent);
+  transform:translateX(-100%);transition:transform 0.6s;}
+.attack-btn:hover::before{transform:translateX(100%);}
+.attack-btn:active{transform:scale(0.98);}
+.attack-btn .wa-icon{font-size:30px;color:#fff;}
+@keyframes btnPulseWA{
+  0%,100%{box-shadow:0 12px 32px rgba(37,211,102,0.45);}
+  50%{box-shadow:0 12px 40px rgba(37,211,102,0.7);}}
+.spinner{width:26px;height:26px;border:2.8px solid rgba(255,255,255,0.3);
+  border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:520px;height:80px;
+  background:rgba(5,20,15,0.94);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid rgba(212,175,55,0.2);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 14px;z-index:100;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;cursor:pointer;padding:12px 0;border-radius:12px;
+  transition:all 0.2s;position:relative;}
+.nav-item i{font-size:22px;color:rgba(245,230,200,0.35);transition:all 0.2s;}
+.nav-item .wa-icon{font-size:22px;color:rgba(245,230,200,0.35);transition:all 0.2s;}
+.nav-item span{font-size:10px;font-weight:800;letter-spacing:1px;
+  color:rgba(245,230,200,0.35);transition:all 0.2s;}
+.nav-item.active i{color:var(--primary);text-shadow:0 0 12px rgba(212,175,55,0.7);}
+.nav-item.active .wa-icon{color:var(--wa);text-shadow:0 0 12px rgba(37,211,102,0.7);}
+.nav-item.active span{color:var(--primary);}
+.nav-item.active::before{content:'';position:absolute;top:-1px;left:50%;
+  transform:translateX(-50%);width:36px;height:2.5px;background:var(--primary);
+  border-radius:2px;box-shadow:0 0 10px var(--primary);}
+.nav-item[data-page="attack"].active::before{background:var(--wa);box-shadow:0 0 10px var(--wa);}
+.nav-item[data-page="attack"].active span{color:var(--wa);}
+
+/* HOME */
+.hero-banner{position:relative;height:220px;border-radius:26px;overflow:hidden;
+  margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.22),rgba(27,122,90,0.18));
+  border:1.2px solid rgba(212,175,55,0.35);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 40px rgba(212,175,55,0.1);}
+.hero-banner::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 80%,rgba(212,175,55,0.45),transparent 55%),
+    radial-gradient(circle at 80% 20%,rgba(27,122,90,0.4),transparent 55%),
+    radial-gradient(circle at 50% 50%,rgba(255,244,194,0.08),transparent 60%);
+  animation:pulseGlow 4s ease-in-out infinite;}
+@keyframes pulseGlow{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+.hero-moon-decor{position:absolute;top:24px;right:28px;font-size:64px;
+  color:rgba(255,244,194,0.5);filter:drop-shadow(0 0 24px rgba(255,244,194,0.6));
+  animation:moonGlow 4s ease-in-out infinite;z-index:1;}
+.hero-stars-decor{position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;pointer-events:none;}
+.hero-stars-decor .dstar{position:absolute;width:2px;height:2px;background:var(--moon);
+  border-radius:50%;box-shadow:0 0 6px var(--moon);animation:twinkle 3s ease-in-out infinite;}
+.hero-content{position:relative;z-index:2;padding:28px;height:100%;
+  display:flex;flex-direction:column;justify-content:space-between;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;
+  background:rgba(5,20,15,0.55);backdrop-filter:blur(10px);
+  border:1px solid rgba(212,175,55,0.4);border-radius:20px;
+  color:var(--primary);font-size:10px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;width:fit-content;margin-bottom:14px;}
+.hero-badge i{font-size:11px;}
+.hero-title{color:#fff;font-size:26px;font-weight:800;letter-spacing:1.5px;line-height:1.15;}
+.hero-title span{background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 12px rgba(212,175,55,0.5));}
+.hero-sub{color:rgba(245,230,200,0.75);font-size:13px;font-weight:600;
+  margin-top:8px;letter-spacing:0.5px;}
+.hero-btn{align-self:flex-start;padding:12px 24px;
+  background:linear-gradient(135deg,var(--wa),#128C7E);
+  border:none;border-radius:14px;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:800;letter-spacing:1.8px;
+  cursor:pointer;display:flex;align-items:center;gap:10px;
+  box-shadow:0 6px 20px rgba(37,211,102,0.5);transition:all 0.2s;}
+.hero-btn:active{transform:scale(0.97);}
+.hero-btn .wa-icon{font-size:16px;}
+
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+.menu-tile{background:rgba(15,43,34,0.6);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.2px solid rgba(212,175,55,0.25);border-radius:20px;
+  padding:20px;cursor:pointer;transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
+  position:relative;overflow:hidden;}
+.menu-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent);
+  opacity:0;transition:opacity 0.3s;}
+.menu-tile:hover{transform:translateY(-4px);border-color:rgba(212,175,55,0.5);
+  box-shadow:0 12px 30px rgba(212,175,55,0.15);}
+.menu-tile:hover::before{opacity:1;}
+.menu-tile:active{transform:scale(0.98);}
+.menu-tile-icon{width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  transition:transform 0.3s;}
+.menu-tile:hover .menu-tile-icon{transform:scale(1.1) rotate(-5deg);}
+.menu-tile-icon.wa{background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.4);}
+.menu-tile-icon.wa i,.menu-tile-icon.wa .wa-icon{color:var(--wa);font-size:24px;}
+.menu-tile-icon.emerald{background:rgba(27,122,90,0.2);border:1px solid rgba(46,204,113,0.4);}
+.menu-tile-icon.emerald i{color:var(--success);font-size:24px;}
+.menu-tile-icon.cream{background:rgba(245,230,200,0.15);border:1px solid rgba(245,230,200,0.35);}
+.menu-tile-icon.cream i{color:var(--accent);font-size:24px;}
+.menu-tile-icon.red{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.4);}
+.menu-tile-icon.red i{color:var(--danger);font-size:24px;}
+.menu-tile-icon.sender{background:rgba(212,175,55,0.18);border:1px solid rgba(212,175,55,0.45);}
+.menu-tile-icon.sender i{color:var(--primary);font-size:24px;}
+.menu-tile-title{color:#fff;font-size:15px;font-weight:800;letter-spacing:0.8px;margin-bottom:5px;}
+.menu-tile-sub{color:rgba(245,230,200,0.5);font-size:11px;font-weight:600;letter-spacing:0.3px;}
+.menu-tile .arrow{position:absolute;bottom:18px;right:18px;
+  color:rgba(212,175,55,0.4);font-size:12px;transition:all 0.3s;}
+.menu-tile:hover .arrow{color:var(--primary);transform:translateX(4px);}
+
+.announcement{padding:18px 20px;background:linear-gradient(135deg,rgba(232,184,75,0.12),rgba(232,184,75,0.05));
+  border:1.2px solid rgba(232,184,75,0.3);border-radius:18px;
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;
+  position:relative;overflow:hidden;}
+.announcement::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:linear-gradient(180deg,var(--warning),rgba(232,184,75,0.3));}
+.announcement i{color:var(--warning);font-size:18px;margin-top:1px;flex-shrink:0;
+  animation:bellRing 3s ease-in-out infinite;}
+@keyframes bellRing{
+  0%,90%,100%{transform:rotate(0);}
+  93%{transform:rotate(15deg);}
+  96%{transform:rotate(-15deg);}}
+.announcement-content{flex:1;}
+.announcement-title{color:#fff;font-size:13px;font-weight:800;letter-spacing:0.5px;margin-bottom:4px;}
+.announcement-text{color:rgba(245,230,200,0.65);font-size:12px;font-weight:500;line-height:1.5;}
+
+.home-banner-image{
+  margin-bottom:20px;border-radius:20px;overflow:hidden;
+  border:1.2px solid rgba(212,175,55,0.3);
+  box-shadow:0 14px 36px rgba(0,0,0,0.5),0 0 28px rgba(212,175,55,0.1);
+  background:rgba(15,43,34,0.55);position:relative;
+  animation:pageIn 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.home-banner-image img{width:100%;display:block;object-fit:cover;
+  border-radius:20px;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);}
+.home-banner-image:hover img{transform:scale(1.03);}
+.home-banner-image .banner-label{
+  position:absolute;bottom:12px;left:12px;
+  padding:6px 12px;background:rgba(5,20,15,0.88);
+  backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,0.5);
+  border-radius:10px;color:var(--primary);font-size:10px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SENDER PAGE — list sender + pairing flow
+   ═══════════════════════════════════════════════════════════════ */
+.sender-list{display:flex;flex-direction:column;gap:12px;}
+.sender-card{
+  background:linear-gradient(135deg,rgba(15,43,34,0.7),rgba(5,20,15,0.6));
+  border:1.2px solid rgba(212,175,55,0.25);border-radius:18px;
+  padding:18px;display:flex;align-items:center;gap:14px;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.sender-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:linear-gradient(180deg,var(--success),rgba(46,204,113,0.3));}
+.sender-card:hover{border-color:rgba(212,175,55,0.5);transform:translateX(3px);}
+.sender-card-icon{
+  width:52px;height:52px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(27,122,90,0.15));
+  border:1.5px solid rgba(212,175,55,0.4);
+  display:flex;align-items:center;justify-content:center;color:var(--primary);
+}
+.sender-card-icon .wa-icon{font-size:24px;}
+.sender-card-info{flex:1;min-width:0;}
+.sender-card-number{color:#fff;font-size:16px;font-weight:800;letter-spacing:0.5px;margin-bottom:3px;}
+.sender-card-status{color:var(--success);font-size:11px;font-weight:700;letter-spacing:0.5px;
+  display:flex;align-items:center;gap:5px;}
+.sender-card-status .live-dot{width:6px;height:6px;background:var(--success);border-radius:50%;
+  box-shadow:0 0 6px var(--success);animation:dotPulse 1.5s ease-in-out infinite;}
+.sender-card-actions{flex-shrink:0;}
+.sender-card-actions .disconnect-btn{
+  padding:8px 14px;background:rgba(239,68,68,0.12);
+  border:1px solid rgba(239,68,68,0.35);border-radius:10px;
+  color:var(--danger);font-size:10px;font-weight:800;letter-spacing:0.5px;
+  cursor:pointer;transition:all 0.2s;font-family:'Rajdhani',sans-serif;
+}
+.sender-card-actions .disconnect-btn:hover{background:rgba(239,68,68,0.22);}
+
+/* Empty state */
+.empty-state{
+  text-align:center;padding:48px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.empty-icon{
+  width:90px;height:90px;border-radius:50%;
+  background:rgba(212,175,55,0.08);
+  border:1.5px dashed rgba(212,175,55,0.4);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(212,175,55,0.6);font-size:34px;
+}
+.empty-title{color:#fff;font-size:17px;font-weight:800;letter-spacing:1px;}
+.empty-sub{color:rgba(245,230,200,0.55);font-size:12px;font-weight:600;
+  line-height:1.5;max-width:280px;margin:0 auto;}
+
+/* Add button (floating style di dalam page) */
+.add-sender-btn{
+  width:100%;height:64px;
+  background:linear-gradient(135deg,var(--wa),#128C7E);
+  border:none;border-radius:18px;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:800;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 10px 28px rgba(37,211,102,0.4);
+  transition:all 0.2s;margin-bottom:20px;
+  animation:btnPulseWA 3s ease-in-out infinite;
+}
+.add-sender-btn:hover::before{transform:translateX(100%);}
+.add-sender-btn::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,0.4),transparent);
+  transform:translateX(-100%);transition:transform 0.6s;}
+.add-sender-btn:active{transform:scale(0.97);}
+.add-sender-btn i{font-size:22px;}
+
+/* Pairing Modal */
+.pairing-modal-content{
+  width:100%;max-width:400px;
+  background:rgba(15,43,34,0.98);
+  border:1.5px solid rgba(212,175,55,0.5);border-radius:28px;
+  padding:28px;text-align:center;
+  box-shadow:0 0 40px rgba(212,175,55,0.2),0 20px 60px rgba(0,0,0,0.6);
+  animation:scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+}
+.pairing-modal-content::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--primary),var(--moon),var(--primary));
+}
+.pairing-icon-wrap{
+  width:80px;height:80px;margin:0 auto 20px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.25),rgba(27,122,90,0.2));
+  border:2px solid rgba(212,175,55,0.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--primary);
+  animation:glowPulseWA 2s ease-in-out infinite;
+}
+.pairing-icon-wrap i{font-size:32px;}
+.pairing-title{color:#fff;font-size:20px;font-weight:800;letter-spacing:2px;margin-bottom:6px;}
+.pairing-sub{color:rgba(245,230,200,0.6);font-size:12px;font-weight:600;
+  letter-spacing:0.5px;margin-bottom:24px;line-height:1.5;}
+.pairing-input-wrap{
+  background:var(--card);border:1.2px solid rgba(212,175,55,0.3);
+  border-radius:14px;display:flex;align-items:center;padding:0 18px;gap:12px;
+  margin-bottom:18px;transition:border-color 0.2s;
+}
+.pairing-input-wrap:focus-within{border-color:rgba(212,175,55,0.6);
+  box-shadow:0 0 16px rgba(212,175,55,0.15);}
+.pairing-input-wrap i{color:rgba(212,175,55,0.6);font-size:16px;}
+.pairing-input-wrap input{
+  flex:1;height:56px;background:none;border:none;outline:none;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;
+}
+.pairing-input-wrap input::placeholder{color:rgba(255,255,255,0.3);font-weight:600;}
+.pairing-action-btn{
+  width:100%;height:56px;
+  background:linear-gradient(135deg,var(--wa),#128C7E);
+  border:none;border-radius:16px;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:800;letter-spacing:2.5px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;transition:all 0.2s;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+}
+.pairing-action-btn:active{transform:scale(0.97);}
+.pairing-action-btn:disabled{opacity:0.6;cursor:not-allowed;}
+.pairing-cancel-btn{
+  width:100%;height:44px;margin-top:10px;
+  background:none;border:1px solid rgba(245,230,200,0.15);
+  border-radius:14px;color:rgba(245,230,200,0.6);
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:800;letter-spacing:2px;
+  cursor:pointer;transition:all 0.2s;
+}
+.pairing-cancel-btn:hover{background:rgba(255,255,255,0.03);}
+
+/* Pairing steps (loading/instruction) */
+.pairing-step{display:none;animation:pageIn 0.4s cubic-bezier(0.16,1,0.3,1);}
+.pairing-step.active{display:block;}
+
+/* Loading spinner besar */
+.big-spinner{
+  width:64px;height:64px;margin:0 auto 20px;
+  border:3px solid rgba(212,175,55,0.2);
+  border-top-color:var(--primary);border-radius:50%;
+  animation:spin 1s linear infinite;
+  box-shadow:0 0 30px rgba(212,175,55,0.3);
+}
+.loading-text{color:rgba(245,230,200,0.7);font-size:13px;font-weight:600;
+  letter-spacing:0.5px;line-height:1.5;text-align:center;}
+
+/* 8-digit code display */
+.pairing-code-label{
+  color:rgba(245,230,200,0.6);font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;
+}
+.pairing-code{
+  display:flex;justify-content:center;gap:6px;margin-bottom:20px;flex-wrap:wrap;
+}
+.code-digit{
+  width:38px;height:52px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(27,122,90,0.15));
+  border:1.5px solid rgba(212,175,55,0.6);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary);font-size:24px;font-weight:800;
+  font-family:'Rajdhani',sans-serif;
+  box-shadow:0 4px 14px rgba(212,175,55,0.2);
+  animation:digitPop 0.4s cubic-bezier(0.34,1.56,0.64,1) backwards;
+}
+.code-digit:nth-child(1){animation-delay:0.05s;}
+.code-digit:nth-child(2){animation-delay:0.1s;}
+.code-digit:nth-child(3){animation-delay:0.15s;}
+.code-digit:nth-child(4){animation-delay:0.2s;}
+.code-digit:nth-child(5){animation-delay:0.25s;}
+.code-digit:nth-child(6){animation-delay:0.3s;}
+.code-digit:nth-child(7){animation-delay:0.35s;}
+.code-digit:nth-child(8){animation-delay:0.4s;}
+@keyframes digitPop{
+  from{opacity:0;transform:scale(0.5) translateY(10px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.pairing-instruction{
+  padding:14px;background:rgba(232,184,75,0.08);
+  border:1px solid rgba(232,184,75,0.25);border-radius:12px;
+  color:rgba(245,230,200,0.75);font-size:11px;font-weight:600;
+  line-height:1.6;text-align:left;margin-bottom:20px;
+}
+.pairing-instruction b{color:var(--primary);}
+
+/* Success pairing dialog */
+.pairing-success-wrap{
+  width:86px;height:86px;margin:0 auto 20px;
+  background:linear-gradient(135deg,rgba(37,211,102,0.3),rgba(27,122,90,0.2));
+  border:2.5px solid rgba(37,211,102,0.6);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--wa);
+  animation:glowPulseWA 2s ease-in-out infinite;
+}
+.pairing-success-wrap i{font-size:40px;}
+
+/* footer */
+.footer{text-align:center;padding-top:20px;}
+.footer-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;}
+.footer-line .line{width:24px;height:1px;background:rgba(212,175,55,0.3);}
+.footer-line i{color:rgba(212,175,55,0.4);font-size:12px;}
+.footer-title{color:rgba(245,230,200,0.4);font-size:11px;font-weight:800;
+  letter-spacing:3.0px;margin-bottom:4px;}
+.footer-sub{color:rgba(245,230,200,0.22);font-size:10px;font-weight:600;letter-spacing:0.8px;}
+
+/* PROFILE page */
+.profile-hero{text-align:center;padding:28px 0;margin-bottom:20px;}
+.profile-hero-avatar{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(212,175,55,0.35),rgba(27,122,90,0.25));
+  border:2.2px solid rgba(212,175,55,0.5);
+  box-shadow:0 0 30px rgba(212,175,55,0.4);padding:3px;}
+.profile-hero-avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--card);
+  display:flex;align-items:center;justify-content:center;}
+.profile-hero-avatar-inner i{color:var(--primary);font-size:44px;}
+.profile-hero-name{color:#fff;font-size:24px;font-weight:800;letter-spacing:1px;margin-bottom:8px;}
+.profile-hero-role{display:inline-block;padding:6px 16px;
+  background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);
+  border-radius:22px;color:var(--primary);font-size:12px;font-weight:800;letter-spacing:1.5px;}
+.profile-menu{list-style:none;}
+.profile-menu-item{display:flex;align-items:center;gap:16px;
+  padding:18px;background:rgba(15,43,34,0.6);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1.2px solid rgba(212,175,55,0.25);border-radius:16px;
+  margin-bottom:12px;cursor:pointer;transition:all 0.2s;}
+.profile-menu-item:hover{border-color:rgba(212,175,55,0.45);transform:translateX(3px);}
+.profile-menu-icon{width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.profile-menu-icon i{font-size:18px;}
+.profile-menu-text{flex:1;color:#fff;font-size:14px;font-weight:800;letter-spacing:0.5px;}
+.profile-menu-item > i.fa-chevron-right{color:rgba(245,230,200,0.3);font-size:13px;}
+.profile-menu-item.danger .profile-menu-text{color:var(--danger);}
+
+/* MODALS (generic) */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  z-index:1000;padding:24px;animation:fadeIn 0.3s;}
+.modal-overlay.show{display:flex;}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
+@keyframes glowPulseWA{
+  0%,100%{box-shadow:0 0 30px rgba(37,211,102,0.5);}
+  50%{box-shadow:0 0 50px rgba(37,211,102,0.8),0 0 80px rgba(37,211,102,0.4);}}
+
+/* ATTACK success dialog */
+.success-dialog{width:100%;max-width:360px;background:rgba(15,43,34,0.98);
+  border:1.5px solid rgba(37,211,102,0.5);border-radius:30px;
+  padding:30px;text-align:center;
+  box-shadow:0 0 40px rgba(37,211,102,0.25),0 20px 60px rgba(0,0,0,0.6);
+  animation:scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+.success-icon-wrap{width:94px;height:94px;margin:0 auto 26px;
+  background:linear-gradient(135deg,rgba(37,211,102,0.3),rgba(27,122,90,0.2));
+  border:2px solid rgba(37,211,102,0.55);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--wa);
+  animation:glowPulseWA 2s ease-in-out infinite;}
+.success-icon-wrap i,.success-icon-wrap .wa-icon{font-size:40px;color:var(--wa);}
+.success-title{color:#fff;font-size:22px;font-weight:800;letter-spacing:3px;margin-bottom:8px;}
+.success-sub{color:rgba(245,230,200,0.6);font-size:12px;font-weight:600;letter-spacing:0.5px;margin-bottom:22px;}
+.target-display{padding:16px 18px;background:rgba(5,20,15,0.55);
+  border:1px solid rgba(37,211,102,0.3);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
+.target-display i{color:var(--wa);font-size:18px;}
+.target-display span{color:var(--wa);font-size:16px;font-weight:800;letter-spacing:1.0px;}
+.sender-badge{display:inline-flex;align-items:center;gap:8px;
+  padding:7px 16px;background:rgba(37,211,102,0.12);
+  border:1px solid rgba(37,211,102,0.4);border-radius:22px;margin-bottom:26px;}
+.sender-badge .dot{width:7px;height:7px;background:var(--wa);border-radius:50%;
+  box-shadow:0 0 6px var(--wa);}
+.sender-badge span{color:var(--wa);font-size:11px;font-weight:800;letter-spacing:2px;}
+.close-btn{width:100%;height:60px;
+  background:linear-gradient(135deg,var(--wa),#128C7E);
+  border:none;border-radius:18px;color:#fff;
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:800;letter-spacing:3px;
+  cursor:pointer;transition:all 0.2s;box-shadow:0 8px 24px rgba(37,211,102,0.45);}
+.close-btn:active{transform:scale(0.97);}
+
+/* Alert dialog */
+.alert-dialog{width:100%;max-width:340px;background:rgba(15,43,34,0.98);
+  border:1.2px solid rgba(212,175,55,0.4);border-radius:26px;
+  padding:26px;text-align:center;
+  box-shadow:0 0 30px rgba(212,175,55,0.2);
+  animation:scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+.alert-dialog.error{border-color:rgba(239,68,68,0.45);box-shadow:0 0 30px rgba(239,68,68,0.2);}
+.alert-icon{width:70px;height:70px;margin:0 auto 20px;
+  background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.4);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.alert-dialog.error .alert-icon{background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.4);}
+.alert-icon i{color:var(--primary);font-size:30px;}
+.alert-dialog.error .alert-icon i{color:var(--danger);}
+.alert-title{color:#fff;font-size:18px;font-weight:800;letter-spacing:2px;margin-bottom:10px;}
+.alert-msg{color:rgba(245,230,200,0.7);font-size:14px;font-weight:500;line-height:1.5;margin-bottom:24px;}
+.alert-close{width:100%;height:52px;
+  background:linear-gradient(135deg,var(--moon),var(--primary),var(--glow3));
+  border:none;border-radius:15px;color:var(--darker-bg);
+  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:800;letter-spacing:2.5px;
+  cursor:pointer;transition:all 0.2s;box-shadow:0 6px 20px rgba(212,175,55,0.4);}
+.alert-dialog.error .alert-close{background:linear-gradient(135deg,#EF4444,#B91C1C);
+  box-shadow:0 6px 20px rgba(239,68,68,0.4);}
+.alert-close:active{transform:scale(0.97);}
+</style>
+</head>
+<body>
+
+<!-- SVG SYMBOL: WhatsApp icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-icon" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </symbol>
+</svg>
+
+<!-- BACKGROUND -->
+<div class="bg-layer">
+  <div class="bg-gradient"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="islamic-pattern"></div>
+  <svg class="moon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M55 15 C40 25, 40 55, 55 65 C40 58, 20 45, 20 40 C20 35, 40 22, 55 15 Z" fill="#FFF4C2"/>
+  </svg>
+  <div class="stars" id="stars"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-container">
+    <div class="brand-side">
+      <div class="brand-badge">
+        <i class="fas fa-moon"></i>
+        <span>Menyambut Ramadhan</span>
+      </div>
+      <h1 class="brand-title">RAMADHAN</h1>
+      <div class="brand-sub">
+        <span class="line"></span>
+        <span>Bulan Penuh Berkah &amp; Ampunan</span>
+      </div>
+      <p class="brand-desc">
+        Selamat datang di portal Ramadhan. Masuk untuk melanjutkan ibadah dan aktivitas
+        Anda dengan aman dan penuh berkah.
+      </p>
+      <div class="status-row">
+        <div class="status-dot"><span class="dot" style="background:#2ECC71;color:#2ECC71"></span><span>Aman</span></div>
+        <div class="status-dot"><span class="dot" style="background:#D4AF37;color:#D4AF37"></span><span>Enkripsi</span></div>
+        <div class="status-dot"><span class="dot" style="background:#F5E6C8;color:#F5E6C8"></span><span>Teraudit</span></div>
+      </div>
+    </div>
+    <div class="form-side">
+      <div class="form-card" id="formWide"></div>
+    </div>
+    <div class="mobile-layout">
+      <div class="mobile-top">
+        <div class="version-tag"><i class="fas fa-moon"></i> Menyambut Ramadhan 1446H</div>
+        <div class="status-dot">
+          <span class="dot" style="background:#2ECC71;color:#2ECC71"></span>
+          <span>Online</span>
+        </div>
+      </div>
+      <div class="mobile-title-wrap">
+        <div class="title-ghost">☪</div>
+        <h1 class="mobile-title">RAMADHAN</h1>
+        <div class="brand-sub"><span class="line"></span><span>Bulan Penuh Berkah</span></div>
+      </div>
+      <div class="arabic-hint">﷽</div>
+      <div class="chips-row">
+        <div class="chip"><i class="fas fa-moon"></i> Berkah</div>
+        <div class="chip"><i class="fas fa-shield-halved"></i> Aman</div>
+        <div class="chip"><i class="fas fa-star-and-crescent"></i> Suci</div>
+      </div>
+      <div style="margin-top:28px;" id="formMobile"></div>
+      <div class="mobile-footer">
+        <div class="status-row">
+          <div class="status-dot"><span class="dot" style="background:#2ECC71;color:#2ECC71"></span><span>Aman</span></div>
+          <div class="status-dot"><span class="dot" style="background:#D4AF37;color:#D4AF37"></span><span>Enkripsi</span></div>
+          <div class="status-dot"><span class="dot" style="background:#F5E6C8;color:#F5E6C8"></span><span>Teraudit</span></div>
+        </div>
+        <div class="copyright">Menyambut Ramadhan • Semoga Berkah</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM TEMPLATE -->
+<template id="formTemplate">
+  <div class="form-header">
+    <div class="icon-pulse"><i class="fas fa-moon"></i></div>
+    <div><h2>Masuk</h2><p>Masukkan kredensial Anda</p></div>
+  </div>
+  <div class="divider-star">
+    <span class="line"></span><i class="fas fa-star"></i><span class="line"></span>
+  </div>
+  <div class="field-group">
+    <label class="field-label">Nama Pengguna</label>
+    <div class="input-wrap">
+      <i class="fas fa-user lead"></i>
+      <input type="text" class="username" placeholder="Masukkan nama pengguna" autocomplete="username" />
+    </div>
+  </div>
+  <div class="field-group">
+    <label class="field-label">Kata Sandi</label>
+    <div class="input-wrap">
+      <i class="fas fa-lock lead"></i>
+      <input type="password" class="password" placeholder="Masukkan kata sandi" autocomplete="current-password" />
+      <button type="button" class="toggle-eye" onclick="togglePassword(this)">
+        <i class="fas fa-eye-slash"></i>
+      </button>
+    </div>
+  </div>
+  <button class="btn-login">
+    <i class="fas fa-moon"></i><span>MASUK</span>
+    <div class="btn-arrow"><i class="fas fa-arrow-right"></i></div>
+  </button>
+  <a class="help-row" href="https://wa.me/6283179774939" target="_blank" rel="noopener">
+    <div class="help-icon"><i class="fab fa-whatsapp"></i></div>
+    <span>Butuh bantuan?</span>
+    <i class="fas fa-chevron-right" style="font-size:10px"></i>
+  </a>
+  <div class="divider-star" style="margin:20px 0 14px;"><span class="line"></span></div>
+  <div class="card-footer">Menyambut Ramadhan 1446H • Semoga Berkah</div>
+</template>
+
+<!-- APP SHELL -->
+<div class="app-shell" id="appShell" style="display:none;">
+  <div class="page-scroll" id="pageMain">
+
+    <!-- HOME -->
+    <div class="page active" id="pHome">
+      <div class="top-bar">
+        <div class="logo-box"><i class="fas fa-moon"></i></div>
+        <div class="brand-text">
+          <div class="brand-title-app">SELAMAT DATANG</div>
+          <div class="brand-sub-app">TAMA RAMADHAN</div>
+        </div>
+        <div class="status-pill"><div class="status-dot-pill"></div><div class="status-text-pill">ONLINE</div></div>
+      </div>
+
+      <div class="hero-banner">
+        <i class="fas fa-moon hero-moon-decor"></i>
+        <div class="hero-stars-decor">
+          <div class="dstar" style="top:15%;left:20%;"></div>
+          <div class="dstar" style="top:30%;left:60%;animation-delay:1s;"></div>
+          <div class="dstar" style="top:70%;left:30%;animation-delay:2s;"></div>
+          <div class="dstar" style="top:55%;left:80%;animation-delay:0.5s;"></div>
+          <div class="dstar" style="top:40%;left:45%;animation-delay:1.5s;"></div>
+        </div>
+        <div class="hero-content">
+          <div>
+            <div class="hero-badge">
+              <i class="fas fa-star-and-crescent"></i>
+              Menyambut Ramadhan
+            </div>
+            <div class="hero-title">Selamat Datang<br><span>Tama Ramadhan</span></div>
+            <div class="hero-sub">Semoga hari Anda penuh berkah 🌙</div>
+          </div>
+          <button class="hero-btn" onclick="goTo('attack')">
+            <span class="wa-icon"><svg><use href="#wa-icon"/></svg></span> MULAI ATTACK
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu grid — HISTORY diganti SENDER -->
+      <div class="menu-grid">
+        <div class="menu-tile" onclick="goTo('attack')">
+          <div class="menu-tile-icon wa">
+            <span class="wa-icon"><svg><use href="#wa-icon"/></svg></span>
+          </div>
+          <div class="menu-tile-title">Attack Bug</div>
+          <div class="menu-tile-sub">Kirim target</div>
+          <i class="fas fa-arrow-right arrow"></i>
+        </div>
+        <div class="menu-tile" onclick="goTo('sender')">
+          <div class="menu-tile-icon sender"><i class="fas fa-satellite-dish"></i></div>
+          <div class="menu-tile-title">Sender</div>
+          <div class="menu-tile-sub">Pairing device</div>
+          <i class="fas fa-arrow-right arrow"></i>
+        </div>
+        <div class="menu-tile" onclick="goTo('profile')">
+          <div class="menu-tile-icon cream"><i class="fas fa-user-circle"></i></div>
+          <div class="menu-tile-title">Profile</div>
+          <div class="menu-tile-sub">Akun saya</div>
+          <i class="fas fa-arrow-right arrow"></i>
+        </div>
+        <div class="menu-tile" onclick="contactAdmin()">
+          <div class="menu-tile-icon red"><i class="fas fa-headset"></i></div>
+          <div class="menu-tile-title">Support</div>
+          <div class="menu-tile-sub">Chat admin via WA</div>
+          <i class="fas fa-arrow-right arrow"></i>
+        </div>
+      </div>
+
+      <div class="announcement">
+        <i class="fas fa-bullhorn"></i>
+        <div class="announcement-content">
+          <div class="announcement-title">Update v1.0 — Menyambut Ramadhan</div>
+          <div class="announcement-text">Global sender system aktif. Selamat menjalankan ibadah puasa 🌙</div>
+        </div>
+      </div>
+
+      <div class="home-banner-image">
+        <img src="https://cdn.imgso.co/2apsB1Veo.jpg"
+             alt="Banner Ramadhan"
+             onerror="this.parentElement.style.display='none'">
+        <div class="banner-label">Menyambut Ramadhan</div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-line"><div class="line"></div><i class="fas fa-star-and-crescent"></i><div class="line"></div></div>
+        <div class="footer-title">LIVERSE TEAM</div>
+        <div class="footer-sub">© Menyambut Ramadhan • Semoga Berkah</div>
+      </div>
+    </div>
+
+    <!-- ATTACK -->
+    <div class="page" id="pAttack">
+      <div class="top-bar">
+        <div class="logo-box"><i class="fas fa-moon"></i></div>
+        <div class="brand-text">
+          <div class="brand-title-app">ATTACK</div>
+          <div class="brand-sub-app">LIVERSE BUG</div>
+        </div>
+        <div class="status-pill"><div class="status-dot-pill"></div><div class="status-text-pill">ONLINE</div></div>
+      </div>
+
+      <div class="glass-card">
+        <div class="profile-row">
+          <div class="avatar"><div class="avatar-inner"><i class="fas fa-user"></i></div></div>
+          <div class="profile-info">
+            <div class="profile-name">Yudz</div>
+            <div class="role-badge">Developer</div>
+          </div>
+        </div>
+        <div class="stats-box">
+          <div class="stat-item"><i class="fas fa-bug"></i><div class="stat-val">12</div><div class="stat-label">BUGS</div></div>
+          <div class="stat-div"></div>
+          <div class="stat-item"><i class="fas fa-fire"></i><div class="stat-val">GACOR</div><div class="stat-label">MODE</div></div>
+          <div class="stat-div"></div>
+          <div class="stat-item"><i class="fas fa-clock"></i><div class="stat-val">31-12</div><div class="stat-label">EXPIRE</div></div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div class="section-title">NOMOR TARGET</div>
+        </div>
+        <div class="input-wrap-app">
+          <i class="fas fa-hashtag"></i>
+          <input type="tel" placeholder="628xxxxxxxxxx" maxlength="15" class="targetInput">
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="section-dot"></div>
+          <div class="section-title">PILIH BUG</div>
+        </div>
+        <div class="bug-scroll" id="bugScroll">
+          <div class="bug-card active">
+            <div class="bug-top">
+              <div class="bug-icon"><span class="wa-icon"><svg><use href="#wa-icon"/></svg></span></div>
+              <div class="bug-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="bug-name">DELAY CRASH</div><div class="bug-id">BUG-001</div>
+          </div>
+          <div class="bug-card">
+            <div class="bug-top">
+              <div class="bug-icon"><span class="wa-icon"><svg><use href="#wa-icon"/></svg></span></div>
+              <div class="bug-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="bug-name">FREEZE FORCE</div><div class="bug-id">BUG-002</div>
+          </div>
+          <div class="bug-card">
+            <div class="bug-top">
+              <div class="bug-icon"><span class="wa-icon"><svg><use href="#wa-icon"/></svg></span></div>
+              <div class="bug-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="bug-name">BLANK INVINCIBLE</div><div class="bug-id">BUG-003</div>
+          </div>
+          <div class="bug-card">
+            <div class="bug-top">
+              <div class="bug-icon"><span class="wa-icon"><svg><use href="#wa-icon"/></svg></span></div>
+              <div class="bug-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="bug-name">SPAM KILLING</div><div class="bug-id">BUG-004</div>
+          </div>
+          <div class="bug-card">
+            <div class="bug-top">
+              <div class="bug-icon"><span class="wa-icon"><svg><use href="#wa-icon"/></svg></span></div>
+              <div class="bug-check"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="bug-name">SESSION KILLER</div><div class="bug-id">BUG-005</div>
+          </div>
+        </div>
+        <div class="bug-dots" id="bugDots">
+          <div class="bug-dot active"></div><div class="bug-dot"></div><div class="bug-dot"></div><div class="bug-dot"></div><div class="bug-dot"></div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-wifi"></i></div>
+          <div class="section-title">PILIH SENDER</div>
+          <div class="section-trailing">
+            <div class="refresh-btn" id="refreshBtn"><i class="fas fa-sync-alt"></i> REFRESH</div>
+          </div>
+        </div>
+        <div class="sender-row">
+          <div class="sender-opt active" data-type="private"><i class="fas fa-user"></i><div class="sender-title">Private</div><div class="sender-sub">Bawaan akun</div></div>
+          <div class="sender-opt" data-type="global"><i class="fas fa-globe"></i><div class="sender-title">Global</div><div class="sender-sub"><span id="globalCount">3</span> sender</div></div>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i>
+          <span>Sender global memakai sistem bawaan home page, hanya UI yang disamakan.</span>
+        </div>
+      </div>
+
+      <button class="attack-btn" id="attackBtn">
+        <span class="wa-icon" id="attackIcon"><svg><use href="#wa-icon"/></svg></span>
+        <span id="attackText">KIRIM BUG</span>
+      </button>
+
+      <div class="footer">
+        <div class="footer-line"><div class="line"></div><i class="fas fa-star-and-crescent"></i><div class="line"></div></div>
+        <div class="footer-title">LIVERSE TEAM</div>
+        <div class="footer-sub">© Menyambut Ramadhan • Semoga Berkah</div>
+      </div>
+    </div>
+
+    <!-- SENDER PAGE (baru, ganti history) -->
+    <div class="page" id="pSender">
+      <div class="top-bar">
+        <div class="logo-box"><i class="fas fa-moon"></i></div>
+        <div class="brand-text">
+          <div class="brand-title-app">SENDER</div>
+          <div class="brand-sub-app">PAIRING DEVICE</div>
+        </div>
+        <div class="status-pill"><div class="status-dot-pill"></div><div class="status-text-pill">ONLINE</div></div>
+      </div>
+
+      <!-- Tambah sender button -->
+      <button class="add-sender-btn" onclick="openPairingModal()">
+        <i class="fas fa-plus-circle"></i> TAMBAH SENDER
+      </button>
+
+      <!-- Info card -->
+      <div class="glass-card">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-satellite-dish"></i></div>
+          <div class="section-title">SENDER TERHUBUNG</div>
+        </div>
+        <div class="sender-list" id="senderList">
+          <!-- List sender akan di-generate JS -->
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-line"><div class="line"></div><i class="fas fa-star-and-crescent"></i><div class="line"></div></div>
+        <div class="footer-title">LIVERSE TEAM</div>
+        <div class="footer-sub">© Menyambut Ramadhan • Semoga Berkah</div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="pProfile">
+      <div class="top-bar">
+        <div class="logo-box"><i class="fas fa-moon"></i></div>
+        <div class="brand-text">
+          <div class="brand-title-app">PROFILE</div>
+          <div class="brand-sub-app">AKUN SAYA</div>
+        </div>
+      </div>
+      <div class="profile-hero">
+        <div class="profile-hero-avatar"><div class="profile-hero-avatar-inner"><i class="fas fa-user"></i></div></div>
+        <div class="profile-hero-name">Yudz</div>
+        <div class="profile-hero-role">DEVELOPER</div>
+      </div>
+      <div class="glass-card">
+        <div class="section-header">
+          <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="section-title">STATISTIK AKUN</div>
+        </div>
+        <div class="stats-box">
+          <div class="stat-item"><i class="fas fa-bug"></i><div class="stat-val">12</div><div class="stat-label">BUGS</div></div>
+          <div class="stat-div"></div>
+          <div class="stat-item"><i class="fas fa-paper-plane"></i><div class="stat-val">47</div><div class="stat-label">SENT</div></div>
+          <div class="stat-div"></div>
+          <div class="stat-item"><i class="fas fa-clock"></i><div class="stat-val">31-12</div><div class="stat-label">EXPIRE</div></div>
+        </div>
+      </div>
+      <ul class="profile-menu">
+        <li class="profile-menu-item" onclick="showAlert('Info','Fitur edit profil segera hadir.')">
+          <div class="profile-menu-icon" style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);"><i class="fas fa-user-edit" style="color:var(--primary);"></i></div>
+          <div class="profile-menu-text">Edit Profil</div><i class="fas fa-chevron-right"></i>
+        </li>
+        <li class="profile-menu-item" onclick="showAlert('Info','Fitur ganti password segera hadir.')">
+          <div class="profile-menu-icon" style="background:rgba(46,204,113,0.12);border:1px solid rgba(46,204,113,0.35);"><i class="fas fa-key" style="color:var(--success);"></i></div>
+          <div class="profile-menu-text">Ganti Password</div><i class="fas fa-chevron-right"></i>
+        </li>
+        <li class="profile-menu-item" onclick="goTo('sender')">
+          <div class="profile-menu-icon" style="background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);"><i class="fas fa-satellite-dish" style="color:var(--primary);"></i></div>
+          <div class="profile-menu-text">Kelola Sender</div><i class="fas fa-chevron-right"></i>
+        </li>
+        <li class="profile-menu-item" onclick="showAlert('Info','Versi aplikasi 1.0.0 — Menyambut Ramadhan')">
+          <div class="profile-menu-icon" style="background:rgba(245,230,200,0.12);border:1px solid rgba(245,230,200,0.35);"><i class="fas fa-info-circle" style="color:var(--accent);"></i></div>
+          <div class="profile-menu-text">Tentang Aplikasi</div><i class="fas fa-chevron-right"></i>
+        </li>
+        <li class="profile-menu-item danger" onclick="doLogout()">
+          <div class="profile-menu-icon" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);"><i class="fas fa-sign-out-alt" style="color:var(--danger);"></i></div>
+          <div class="profile-menu-text">Logout</div><i class="fas fa-chevron-right"></i>
+        </li>
+      </ul>
+      <div class="footer">
+        <div class="footer-line"><div class="line"></div><i class="fas fa-star-and-crescent"></i><div class="line"></div></div>
+        <div class="footer-title">LIVERSE TEAM</div>
+        <div class="footer-sub">© Menyambut Ramadhan • Semoga Berkah</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav — HISTORY diganti SENDER -->
+  <div class="bottom-nav" id="bottomNav">
+    <div class="nav-item active" data-page="home" onclick="goTo('home')"><i class="fas fa-home"></i><span>HOME</span></div>
+    <div class="nav-item" data-page="attack" onclick="goTo('attack')">
+      <span class="wa-icon"><svg><use href="#wa-icon"/></svg></span><span>ATTACK</span>
+    </div>
+    <div class="nav-item" data-page="sender" onclick="goTo('sender')"><i class="fas fa-satellite-dish"></i><span>SENDER</span></div>
+    <div class="nav-item" data-page="profile" onclick="goTo('profile')"><i class="fas fa-user"></i><span>PROFILE</span></div>
+  </div>
+</div>
+
+<!-- PAIRING MODAL -->
+<div class="modal-overlay" id="pairingOverlay">
+  <div class="pairing-modal-content">
+
+    <!-- Step 1: Input nomor -->
+    <div class="pairing-step active" id="stepInput">
+      <div class="pairing-icon-wrap">
+        <i class="fas fa-satellite-dish"></i>
+      </div>
+      <div class="pairing-title">PAIRING DEVICE</div>
+      <div class="pairing-sub">Masukkan nomor WhatsApp yang ingin di-pairing sebagai sender</div>
+      <div class="pairing-input-wrap">
+        <i class="fas fa-phone"></i>
+        <input type="tel" id="pairingNumber" placeholder="628xxxxxxxxxx" maxlength="15">
+      </div>
+      <button class="pairing-action-btn" onclick="startPairing()">
+        <i class="fas fa-link"></i> PAIRING SEKARANG
+      </button>
+      <button class="pairing-cancel-btn" onclick="closePairingModal()">BATAL</button>
+    </div>
+
+    <!-- Step 2: Loading -->
+    <div class="pairing-step" id="stepLoading">
+      <div class="big-spinner"></div>
+      <div class="pairing-title">MENGHUBUNGKAN...</div>
+      <div class="loading-text">Sedang membuat koneksi ke server WhatsApp.<br>Mohon tunggu sebentar.</div>
+    </div>
+
+    <!-- Step 3: Show 8-digit code -->
+    <div class="pairing-step" id="stepCode">
+      <div class="pairing-icon-wrap">
+        <i class="fas fa-key"></i>
+      </div>
+      <div class="pairing-title">KODE PAIRING</div>
+      <div class="pairing-sub">Masukkan kode ini di WhatsApp Anda</div>
+
+      <div class="pairing-code-label">8-Digit Pairing Code</div>
+      <div class="pairing-code" id="pairingCodeDisplay"></div>
+
+      <div class="pairing-instruction">
+        <b>Cara pakai:</b><br>
+        1. Buka WhatsApp di HP Anda<br>
+        2. Masuk ke <b>Pengaturan → Perangkat Tertaut</b><br>
+        3. Tap <b>Tautkan Perangkat</b> → <b>Tautkan dengan nomor telepon</b><br>
+        4. Masukkan kode 8 digit di atas<br>
+        5. Tunggu hingga pairing berhasil
+      </div>
+
+      <button class="pairing-action-btn" onclick="confirmPairing()">
+        <i class="fas fa-check-circle"></i> SAYA SUDAH MASUKKAN
+      </button>
+      <button class="pairing-cancel-btn" onclick="closePairingModal()">BATAL</button>
+    </div>
+
+    <!-- Step 4: Success -->
+    <div class="pairing-step" id="stepSuccess">
+      <div class="pairing-success-wrap">
+        <i class="fas fa-check"></i>
+      </div>
+      <div class="pairing-title" style="color:#2ECC71">PAIRING BERHASIL!</div>
+      <div class="pairing-sub">Sender berhasil terhubung ke akun Anda</div>
+      <button class="pairing-action-btn" onclick="closePairingModal()">
+        <i class="fas fa-check"></i> SELESAI
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS DIALOG (attack) -->
+<div class="modal-overlay" id="successOverlay">
+  <div class="success-dialog">
+    <div class="success-icon-wrap">
+      <span class="wa-icon" id="successIcon"><svg><use href="#wa-icon"/></svg></span>
+    </div>
+    <div class="success-title" id="successTitle">ATTACK SUCCESS</div>
+    <div class="success-sub">Bug berhasil dikirim</div>
+    <div class="target-display"><i class="fas fa-mobile-alt"></i><span id="successTarget">628123456789</span></div>
+    <div class="sender-badge"><div class="dot"></div><span id="successSender">PRIVATE</span></div>
+    <button class="close-btn" onclick="closeSuccess()">TUTUP</button>
+  </div>
+</div>
+
+<!-- ALERT DIALOG -->
+<div class="modal-overlay" id="alertOverlay">
+  <div class="alert-dialog" id="alertDialog">
+    <div class="alert-icon"><i class="fas fa-exclamation-triangle" id="alertIcon"></i></div>
+    <div class="alert-title" id="alertTitle">Peringatan</div>
+    <div class="alert-msg" id="alertMsg">Terjadi kesalahan.</div>
+    <button class="alert-close" onclick="closeAlert()">TUTUP</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// 🌙 RAMADHAN JS — Auto-Login, Sender Pairing, WA Admin
+// ═══════════════════════════════════════════════════════════════
+
+const WA_ADMIN = '6283179774939';
+const LS_SENDERS = 'rb_senders';
+
+// Stars
+(function buildStars(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<50;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random()*2;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*70+'%';
+    s.style.animationDelay = Math.random()*5+'s';
+    s.style.animationDuration = (3+Math.random()*4)+'s';
+    c.appendChild(s);
+  }
+})();
+
+// Render form
+function renderForm(targetId){
+  const tpl = document.getElementById('formTemplate');
+  const target = document.getElementById(targetId);
+  target.innerHTML = '';
+  target.appendChild(tpl.content.cloneNode(true));
+}
+renderForm('formWide');
+renderForm('formMobile');
+
+// Toggle password
+function togglePassword(btn){
+  const input = btn.parentElement.querySelector('input');
+  const icon = btn.querySelector('i');
+  if(input.type === 'password'){input.type = 'text';icon.className = 'fas fa-eye';}
+  else{input.type = 'password';icon.className = 'fas fa-eye-slash';}
+}
+
+// LOGIN
+const VALID_USERNAME = 'yudz';
+const VALID_PASSWORD = '123';
+const LS_USER = 'rb_user';
+const LS_PASS = 'rb_pass';
+
+function doLogin(btn){
+  const card = btn.closest('.form-card') || btn.closest('[id^="form"]');
+  const username = card.querySelector('.username').value.trim();
+  const password = card.querySelector('.password').value.trim();
+
+  if(!username || !password){
+    showAlert('Login Gagal','Username dan kata sandi wajib diisi.', true);
+    return;
+  }
+  if(username.toLowerCase() !== VALID_USERNAME || password !== VALID_PASSWORD){
+    showAlert('Login Gagal','Username atau kata sandi salah. Akses ditolak.', true);
+    return;
+  }
+  try{
+    localStorage.setItem(LS_USER, VALID_USERNAME);
+    localStorage.setItem(LS_PASS, VALID_PASSWORD);
+  }catch(e){}
+  enterApp();
+}
+
+function enterApp(){
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('appShell').style.display = 'flex';
+  goTo('home');
+  renderSenderList();
+}
+
+function tryAutoLogin(){
+  try{
+    const u = localStorage.getItem(LS_USER);
+    const p = localStorage.getItem(LS_PASS);
+    if(u && p && u.toLowerCase() === VALID_USERNAME && p === VALID_PASSWORD){
+      enterApp();
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+function bindLoginButtons(){
+  document.querySelectorAll('.btn-login').forEach(btn => {
+    btn.onclick = () => doLogin(btn);
+  });
+}
+bindLoginButtons();
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){
+    const active = document.activeElement;
+    if(active && active.matches('.input-wrap input')){
+      const card = active.closest('.form-card') || active.closest('[id^="form"]');
+      const btn = card.querySelector('.btn-login');
+      if(btn) btn.click();
+    }
+  }
+});
+
+function doLogout(){
+  try{
+    localStorage.removeItem(LS_USER);
+    localStorage.removeItem(LS_PASS);
+  }catch(e){}
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'block';
+  goTo('home');
+}
+
+// Contact admin
+function contactAdmin(){
+  const msg = encodeURIComponent('Halo Admin LIVERSE TEAM, saya butuh bantuan terkait aplikasi bug system. Terima kasih.');
+  const waApp = 'whatsapp://send?phone=' + WA_ADMIN + '&text=' + msg;
+  const waWeb = 'https://wa.me/' + WA_ADMIN + '?text=' + msg;
+  const start = Date.now();
+  window.location.href = waApp;
+  setTimeout(() => {
+    if (Date.now() - start < 1500) {
+      window.open(waWeb, '_blank');
+    }
+  }, 1200);
+}
+
+// Nav
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const map = {home:'pHome', attack:'pAttack', sender:'pSender', profile:'pProfile'};
+  const el = document.getElementById(map[page]);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  const scroller = document.getElementById('pageMain');
+  if(scroller) scroller.scrollTop = 0;
+  // Render sender list tiap masuk page sender
+  if(page === 'sender') renderSenderList();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// 📡 SENDER PAIRING SYSTEM
+// ═══════════════════════════════════════════════════════════════
+
+let currentPairingNumber = '';
+
+function getSenders(){
+  try{
+    const raw = localStorage.getItem(LS_SENDERS);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+
+function saveSenders(list){
+  try{ localStorage.setItem(LS_SENDERS, JSON.stringify(list)); }catch(e){}
+}
+
+function renderSenderList(){
+  const list = getSenders();
+  const container = document.getElementById('senderList');
+  if(!container) return;
+  container.innerHTML = '';
+
+  if(list.length === 0){
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon"><i class="fas fa-satellite-dish"></i></div>
+        <div class="empty-title">Belum Ada Sender</div>
+        <div class="empty-sub">Klik tombol "TAMBAH SENDER" di atas untuk pairing device WhatsApp Anda</div>
+      </div>
+    `;
+    return;
+  }
+
+  list.forEach((s, idx) => {
+    const div = document.createElement('div');
+    div.className = 'sender-card';
+    div.innerHTML = `
+      <div class="sender-card-icon">
+        <span class="wa-icon"><svg><use href="#wa-icon"/></svg></span>
+      </div>
+      <div class="sender-card-info">
+        <div class="sender-card-number">+${s.number}</div>
+        <div class="sender-card-status"><span class="live-dot"></span>Connected • Active</div>
+      </div>
+      <div class="sender-card-actions">
+        <button class="disconnect-btn" onclick="disconnectSender(${idx})">DISCONNECT</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function disconnectSender(idx){
+  const list = getSenders();
+  if(idx < 0 || idx >= list.length) return;
+  const s = list[idx];
+  // Confirm via alert style — langsung pakai confirm sederhana
+  if(confirm('Disconnect sender +' + s.number + '?')){
+    list.splice(idx, 1);
+    saveSenders(list);
+    renderSenderList();
+    showAlert('Berhasil', 'Sender +' + s.number + ' berhasil di-disconnect.');
+  }
+}
+
+// Pairing flow
+function openPairingModal(){
+  document.getElementById('pairingNumber').value = '';
+  showStep('stepInput');
+  document.getElementById('pairingOverlay').classList.add('show');
+}
+
+function closePairingModal(){
+  document.getElementById('pairingOverlay').classList.remove('show');
+}
+
+function showStep(stepId){
+  ['stepInput','stepLoading','stepCode','stepSuccess'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById(stepId).classList.add('active');
+}
+
+function generatePairingCode(){
+  // 8-digit random code
+  let code = '';
+  for(let i=0;i<8;i++){
+    code += Math.floor(Math.random()*10);
+  }
+  return code;
+}
+
+function startPairing(){
+  const numInput = document.getElementById('pairingNumber');
+  const raw = numInput.value.trim().replace(/\D/g,'');
+
+  if(raw.startsWith('0') || raw.length < 8){
+    showAlert('Nomor Invalid','Gunakan format internasional (misal 628123456789, bukan 08xxx).', true);
+    return;
+  }
+
+  currentPairingNumber = raw;
+
+  // Step 2: Loading
+  showStep('stepLoading');
+
+  // Simulasi loading 2 detik
+  setTimeout(() => {
+    // Step 3: Generate code
+    const code = generatePairingCode();
+    const display = document.getElementById('pairingCodeDisplay');
+    display.innerHTML = '';
+    code.split('').forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'code-digit';
+      el.textContent = d;
+      display.appendChild(el);
+    });
+    showStep('stepCode');
+  }, 2000);
+}
+
+function confirmPairing(){
+  // Step 4: success
+  showStep('stepSuccess');
+  // Simpan sender ke list
+  const list = getSenders();
+  // Cek duplicate
+  if(!list.some(s => s.number === currentPairingNumber)){
+    list.push({
+      number: currentPairingNumber,
+      pairedAt: new Date().toISOString(),
+    });
+    saveSenders(list);
+  }
+}
+
+// Tutup pairing modal → re-render list
+document.getElementById('pairingOverlay').addEventListener('click', e => {
+  if(e.target.id === 'pairingOverlay'){
+    closePairingModal();
+    renderSenderList();
+  }
+});
+
+// Re-render list setelah modal tertutup dari tombol
+const origClosePairingModal = closePairingModal;
+closePairingModal = function(){
+  origClosePairingModal();
+  renderSenderList();
+};
+
+// ═══════════════════════════════════════════════════════════════
+// ATTACK
+// ═══════════════════════════════════════════════════════════════
+let selectedBug = 0;
+let senderType = 'private';
+let isSending = false;
+
+const bugCards = document.querySelectorAll('.bug-card');
+const bugDots = document.querySelectorAll('.bug-dot');
+function selectBug(idx){
+  selectedBug = idx;
+  bugCards.forEach((c,i) => c.classList.toggle('active', i === idx));
+  bugDots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  const card = bugCards[idx];
+  const scroller = document.getElementById('bugScroll');
+  scroller.scrollTo({left: card.offsetLeft - 20, behavior:'smooth'});
+}
+bugCards.forEach((c,i) => c.addEventListener('click', () => selectBug(i)));
+bugDots.forEach((d,i) => d.addEventListener('click', () => selectBug(i)));
+
+const senderOpts = document.querySelectorAll('.sender-opt');
+senderOpts.forEach(opt => {
+  opt.addEventListener('click', () => {
+    if(opt.classList.contains('disabled')) return;
+    senderType = opt.dataset.type;
+    senderOpts.forEach(o => o.classList.toggle('active', o === opt));
+  });
+});
+
+document.getElementById('refreshBtn').addEventListener('click', function(){
+  const btn = this;
+  btn.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> LOADING';
+  setTimeout(() => {
+    document.getElementById('globalCount').textContent = Math.floor(Math.random()*8)+2;
+    btn.innerHTML = '<i class="fas fa-sync-alt"></i> REFRESH';
+    showAlert('Berhasil','Jumlah sender di-refresh.');
+  }, 1200);
+});
+
+document.getElementById('attackBtn').addEventListener('click', function(){
+  if(isSending) return;
+  const input = document.querySelector('.targetInput');
+  const val = input.value.trim().replace(/\D/g,'');
+  if(val.startsWith('0') || val.length < 8){
+    showAlert('Nomor Invalid','Gunakan format internasional (misal 628123456789, bukan 08xxx).', true);
+    return;
+  }
+  isSending = true;
+  this.classList.add('loading');
+  document.getElementById('attackText').textContent = 'MENGIRIM...';
+  document.getElementById('attackIcon').outerHTML = '<div class="spinner" id="attackIcon"></div>';
+  setTimeout(() => {
+    isSending = false;
+    const btn = document.getElementById('attackBtn');
+    btn.classList.remove('loading');
+    document.getElementById('attackText').textContent = 'KIRIM BUG';
+    const spinner = document.getElementById('attackIcon');
+    if(spinner){
+      spinner.outerHTML = '<span class="wa-icon" id="attackIcon"><svg><use href="#wa-icon"/></svg></span>';
+    }
+    showSuccess(val);
+  }, 1800);
+});
+
+// Dialogs
+function showSuccess(target){
+  const isGlobal = senderType === 'global';
+  document.getElementById('successTitle').textContent = isGlobal ? 'GLOBAL STRIKE!' : 'ATTACK SUCCESS';
+  document.getElementById('successTarget').textContent = target;
+  document.getElementById('successSender').textContent = senderType.toUpperCase();
+  document.getElementById('successOverlay').classList.add('show');
+}
+function closeSuccess(){document.getElementById('successOverlay').classList.remove('show');}
+
+function showAlert(title, msg, isError=false){
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertMsg').textContent = msg;
+  document.getElementById('alertDialog').classList.toggle('error', isError);
+  document.getElementById('alertIcon').className = isError ? 'fas fa-exclamation-circle' : 'fas fa-exclamation-triangle';
+  document.getElementById('alertOverlay').classList.add('show');
+}
+function closeAlert(){document.getElementById('alertOverlay').classList.remove('show');}
+
+document.getElementById('successOverlay').addEventListener('click', e => {if(e.target.id==='successOverlay') closeSuccess();});
+document.getElementById('alertOverlay').addEventListener('click', e => {if(e.target.id==='alertOverlay') closeAlert();});
+
+// Boot
+window.addEventListener('DOMContentLoaded', () => {
+  tryAutoLogin();
+  renderSenderList();
+});
+</script>
+
+</body>
+</html>
